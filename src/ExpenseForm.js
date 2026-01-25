@@ -3,10 +3,11 @@ import { useState } from "react";
 function ExpenseForm({ onAddExpense }) {
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
+  const [date, setDate] = useState("");
   const [category, setCategory] = useState("Food");
   const [otherCategory, setOtherCategory] = useState("");
 
-  function submitHandler(e) {
+  const submitHandler = (e) => {
     e.preventDefault();
 
     const finalCategory =
@@ -16,19 +17,20 @@ function ExpenseForm({ onAddExpense }) {
       id: Date.now(),
       title,
       amount: Number(amount),
+      date,
       category: finalCategory,
     });
 
     setTitle("");
     setAmount("");
+    setDate("");
     setCategory("Food");
     setOtherCategory("");
-  }
+  };
 
   return (
     <form className="expense-form" onSubmit={submitHandler}>
       <input
-        type="text"
         placeholder="Expense title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
@@ -43,27 +45,35 @@ function ExpenseForm({ onAddExpense }) {
         required
       />
 
+      <input
+        type="date"
+        value={date}
+        onChange={(e) => setDate(e.target.value)}
+        required
+      />
+
       <select
         value={category}
         onChange={(e) => setCategory(e.target.value)}
       >
-        <option value="Food">Food</option>
-        <option value="Travel">Travel</option>
-        <option value="Shopping">Shopping</option>
-        <option value="Other">Other</option>
+        <option>Food</option>
+        <option>Travel</option>
+        <option>Shopping</option>
+        <option>Other</option>
       </select>
 
       {category === "Other" && (
         <input
-          type="text"
-          placeholder="Enter expense type"
+          placeholder="Other category"
           value={otherCategory}
           onChange={(e) => setOtherCategory(e.target.value)}
           required
         />
       )}
 
-      <button type="submit">Add Expense</button>
+      <button className="add-expense-btn">
+        Add Expense
+      </button>
     </form>
   );
 }

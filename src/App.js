@@ -4,57 +4,65 @@ import ExpenseList from "./ExpenseList";
 import "./App.css";
 
 function App() {
-  const [expenseData, setExpenseData] = useState([]);
-  const [categoryFilter, setCategoryFilter] = useState("All");
+  const [expenses, setExpenses] = useState([]);
+  const [filter, setFilter] = useState("All");
+  const [theme, setTheme] = useState("light");
 
-  function addNewExpense(expense) {
-    setExpenseData((prevData) => [...prevData, expense]);
-  }
+  const addExpense = (expense) => {
+    setExpenses((prev) => [...prev, expense]);
+  };
 
-  function removeExpense(expenseId) {
-    const remainingExpenses = expenseData.filter(
-      (item) => item.id !== expenseId
-    );
-    setExpenseData(remainingExpenses);
-  }
+  const deleteExpense = (id) => {
+    setExpenses((prev) => prev.filter((e) => e.id !== id));
+  };
 
-  const displayedExpenses =
-    categoryFilter === "All"
-      ? expenseData
-      : expenseData.filter(
-          (item) => item.category === categoryFilter
-        );
+  const filteredExpenses =
+    filter === "All"
+      ? expenses
+      : expenses.filter((e) => e.category === filter);
 
-  const totalSpent = displayedExpenses.reduce(
-    (total, item) => total + item.amount,
+  const total = filteredExpenses.reduce(
+    (sum, e) => sum + e.amount,
     0
   );
 
   return (
-    <div className="app-container">
-      <h2 className="title">Personal Expense Tracker</h2>
-
-      <ExpenseForm onAddExpense={addNewExpense} />
-
-      <div className="filter-box">
-        <label>Filter: </label>
-        <select
-          value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value)}
+    <div className={`page ${theme}`}>
+      <div className={`app-container ${theme}`}>
+        {/* Theme toggle */}
+        <button
+          className="theme-btn"
+          onClick={() =>
+            setTheme(theme === "light" ? "dark" : "light")
+          }
         >
-          <option value="All">All</option>
-          <option value="Food">Food</option>
-          <option value="Travel">Travel</option>
-          <option value="Shopping">Shopping</option>
-        </select>
+          {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
+        </button>
+
+        <h2 className="title">Personal Expense Tracker</h2>
+
+        <ExpenseForm onAddExpense={addExpense} />
+
+        <div className="filter-box">
+          <label>Filter:</label>
+          <select
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          >
+            <option>All</option>
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+          </select>
+        </div>
+
+        <ExpenseList
+          expenses={filteredExpenses}
+          onDelete={deleteExpense}
+        />
+
+        <h3 className="total">Total Spent: ₹{total}</h3>
       </div>
-
-      <ExpenseList
-        expenses={displayedExpenses}
-        onDelete={removeExpense}
-      />
-
-      <p className="total">Total Spent: ₹{totalSpent}</p>
     </div>
   );
 }

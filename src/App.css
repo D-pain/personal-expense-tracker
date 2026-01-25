@@ -1,68 +1,103 @@
-/* Global */
-body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background-color: #f4f6f8;
-  margin: 0;
-  padding: 0;
+/* PAGE BACKGROUND */
+.page {
+  min-height: 100vh;
+  padding: 40px;
+  transition: background 0.3s;
 }
 
-/* Main container */
+.page.light {
+  background: linear-gradient(#eaf1ff, #f7faff);
+}
+
+.page.dark {
+  background: radial-gradient(circle, #0f172a, #020617);
+}
+
+/* APP CONTAINER */
 .app-container {
-  max-width: 900px;
-  margin: 40px auto;
-  background-color: #ffffff;
-  padding: 25px;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  transition: background 0.3s, color 0.3s;
 }
 
-/* Title */
+.app-container.light {
+  background: #ffffff;
+  color: #111827;
+}
+
+.app-container.dark {
+  background: #1e293b;
+  color: #e5e7eb;
+}
+
+/* TITLE */
 .title {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
 }
 
-/* Expense Form */
+/* THEME BUTTON */
+.theme-btn {
+  float: right;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid #c7d2fe;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* FORM */
 .expense-form {
   display: flex;
-  flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 20px;
+  align-items: center;
+}
+
+.expense-form input,
+.expense-form select,
+.add-expense-btn {
+  height: 42px;
+  box-sizing: border-box;
 }
 
 .expense-form input,
 .expense-form select {
+  flex: 1;
   padding: 8px;
-  font-size: 14px;
 }
 
-.expense-form button {
-  padding: 8px 16px;
-  background-color: #1976d2;
+/* ADD BUTTON */
+.add-expense-btn {
+  padding: 0 18px;
+  background: #2563eb;
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
-.expense-form button:hover {
-  background-color: #125aa0;
+.add-expense-btn:hover {
+  background: #1d4ed8;
 }
 
-/* Filter */
+/* FILTER */
 .filter-box {
   margin: 15px 0;
 }
 
-/* Table */
+/* TABLE */
 .expense-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 15px;
 }
 
 .expense-table th {
-  background-color: #1976d2;
+  background: #1f7ae0;
   color: white;
   padding: 10px;
 }
@@ -73,32 +108,45 @@ body {
 }
 
 .expense-table tr:nth-child(even) {
-  background-color: #f2f2f2;
+  background: rgba(0,0,0,0.05);
 }
 
-/* Delete Button */
+/* CATEGORY TAGS */
+.tag {
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: white;
+  font-size: 12px;
+}
+
+.food { background: #15803d; }
+.travel { background: #2563eb; }
+.shopping { background: #ea580c; }
+.other { background: #7c3aed; }
+
+/* DELETE BUTTON */
 .delete-btn {
-  background-color: #d32f2f;
+  background: #dc2626;
   color: white;
   border: none;
-  padding: 5px 10px;
-  border-radius: 4px;
+  padding: 6px 12px;
+  border-radius: 6px;
   cursor: pointer;
 }
 
-.delete-btn:hover {
-  background-color: #b71c1c;
-}
-
-/* Total */
+/* TOTAL */
 .total {
-  margin-top: 20px;
+  margin-top: 15px;
   font-weight: bold;
-  font-size: 18px;
 }
 
-/* Empty text */
-.empty-text {
-  margin-top: 15px;
+/* EMPTY */
+.empty {
+  margin-top: 10px;
   font-style: italic;
 }
+.delete-btn:hover {
+  transform: scale(1.05);
+  background: #b91c1c;
+}
+
