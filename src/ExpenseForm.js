@@ -26,7 +26,7 @@ function ExpenseForm({ onAddExpense }) {
   }
 
   return (
-    <form onSubmit={submitHandler}>
+    <form className="expense-form" onSubmit={submitHandler}>
       <input
         type="text"
         placeholder="Expense title"
@@ -37,7 +37,7 @@ function ExpenseForm({ onAddExpense }) {
 
       <input
         type="number"
-        placeholder="Amount"
+        placeholder="Amount (₹)"
         value={amount}
         onChange={(e) => setAmount(e.target.value)}
         required
@@ -53,7 +53,6 @@ function ExpenseForm({ onAddExpense }) {
         <option value="Other">Other</option>
       </select>
 
-      {/* SHOW ONLY WHEN "Other" IS SELECTED */}
       {category === "Other" && (
         <input
           type="text"

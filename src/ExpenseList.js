@@ -1,15 +1,10 @@
 function ExpenseList({ expenses, onDelete }) {
   if (expenses.length === 0) {
-    return <p>No expenses found.</p>;
+    return <p className="empty-text">No expenses found.</p>;
   }
 
   return (
-    <table
-      border="1"
-      cellPadding="8"
-      cellSpacing="0"
-      style={{ marginTop: "15px", width: "100%" }}
-    >
+    <table className="expense-table">
       <thead>
         <tr>
           <th>Title</th>
@@ -26,7 +21,10 @@ function ExpenseList({ expenses, onDelete }) {
             <td>{exp.amount}</td>
             <td>{exp.category}</td>
             <td>
-              <button onClick={() => onDelete(exp.id)}>
+              <button
+                className="delete-btn"
+                onClick={() => onDelete(exp.id)}
+              >
                 Delete
               </button>
             </td>

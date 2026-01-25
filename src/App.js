@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ExpenseForm from "./ExpenseForm";
 import ExpenseList from "./ExpenseList";
+import "./App.css";
 
 function App() {
   const [expenseData, setExpenseData] = useState([]);
@@ -30,12 +31,12 @@ function App() {
   );
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h2 style={{textAlign:"center"}}>Personal Expense Tracker</h2>
+    <div className="app-container">
+      <h2 className="title">Personal Expense Tracker</h2>
 
       <ExpenseForm onAddExpense={addNewExpense} />
 
-      <div style={{ margin: "10px 0" }}>
+      <div className="filter-box">
         <label>Filter: </label>
         <select
           value={categoryFilter}
@@ -53,7 +54,7 @@ function App() {
         onDelete={removeExpense}
       />
 
-      <h3>Total Spent: ₹{totalSpent}</h3>
+      <p className="total">Total Spent: ₹{totalSpent}</p>
     </div>
   );
 }
